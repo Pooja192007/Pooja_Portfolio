@@ -97,27 +97,33 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              <span>View on GitHub</span>
-            </a>
-
-            {project.liveUrl ? (
+            {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#131922] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#1B2330]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
               >
-                <ExternalLink className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-                <span>Open Live Demo</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                <span>View Project</span>
               </a>
-            ) : (
+            )}
+
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={
+                project.liveUrl
+                  ? 'inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#131922] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#1B2330]'
+                  : 'inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]'
+              }
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span>{project.liveUrl ? 'GitHub' : 'View on GitHub'}</span>
+            </a>
+
+            {!project.liveUrl && (
               <span className="text-xs text-[#9CA3AF]">
                 Live demo link can be added in project configuration once deployed.
               </span>

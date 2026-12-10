@@ -105,13 +105,27 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   ))}
                 </p>
 
-                <div className="mt-4 flex items-center justify-between gap-4">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-white group-hover:text-[#93C5FD]">
                     <span>View details</span>
                     <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </span>
 
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`View project ${project.title}`}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#93C5FD] whitespace-nowrap transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>View Project</span>
+                      </a>
+                    )}
+
                     <a
                       href={project.githubUrl}
                       target="_blank"
@@ -123,20 +137,6 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                       <Github className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>GitHub</span>
                     </a>
-
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        aria-label={`Open live demo for ${project.title}`}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#93C5FD] whitespace-nowrap transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Live Demo</span>
-                      </a>
-                    )}
                   </div>
                 </div>
               </div>

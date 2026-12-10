@@ -202,6 +202,34 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['HTML5', 'CSS3', 'JavaScript', 'React'],
     githubUrl: 'https://github.com/poojakorapati/grocery-mart',
   },
+  {
+    id: 'spaceslot-classroom-availability-finder',
+    title: 'SpaceSlot – Classroom Availability Finder',
+    category: 'Web Applications',
+    shortDescription:
+      'SpaceSlot is a web-based classroom availability finder that helps administrators, faculty and students identify available rooms based on timetable schedules.',
+    overview:
+      'SpaceSlot is a web-based classroom availability finder that helps administrators, faculty and students identify available rooms based on timetable schedules.',
+    highlights: [
+      'Room availability checking based on selected time slots',
+      'Timetable management across different years and sections',
+      'Automatic timetable conflict detection',
+      'Shared facility identification',
+      'Role-based login for Admin, Faculty and Students',
+      'Email OTP verification for administrators',
+    ],
+    techStack: [
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'Supabase',
+      'Vite',
+    ],
+    githubUrl: 'https://github.com/Pooja192007/SpaceSlot',
+    liveUrl: 'https://spaceslot.onrender.com',
+  },
 ];
 
 export const ACHIEVEMENTS: AchievementItem[] = [
