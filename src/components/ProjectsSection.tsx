@@ -1,63 +1,28 @@
-import { useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '../data/portfolio';
-
-type FilterType = 'All' | ProjectItem['category'];
-
-const FILTERS: FilterType[] = ['All', 'Web Applications', 'Management Systems'];
 
 interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
 export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterType>('All');
-
-  const visibleProjects =
-    activeFilter === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === activeFilter);
-
   return (
     <section id="projects" className="border-b border-white/[0.08] bg-[#090C11] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Projects
-            </h2>
-            <p className="mt-2 text-sm text-[#9CA3AF]">
-              Selected web and database-backed software applications. Click any project to inspect details.
-            </p>
-          </div>
-
-          <div
-            role="group"
-            aria-label="Filter projects by category"
-            className="inline-flex w-fit items-center gap-1 rounded-lg border border-white/[0.08] bg-[#0D1117] p-1"
-          >
-            {FILTERS.map((filter) => {
-              const selected = activeFilter === filter;
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6] ${
-                    selected
-                      ? 'bg-[#3B82F6] text-white'
-                      : 'text-[#9CA3AF] hover:text-white'
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
+        <div>
+          <p className="text-xs font-medium uppercase tracking-wider text-[#93C5FD]">
+            Selected Work
+          </p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            Featured Projects
+          </h2>
+          <p className="mt-2 text-sm text-[#9CA3AF]">
+            Full-stack web applications, AI/ML tools, and academic software projects. Click any card to inspect features and attribution.
+          </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project, index) => (
+          {PROJECTS.map((project, index) => (
             <article
               key={project.id}
               role="button"
@@ -86,29 +51,51 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {project.title}
                 </h3>
 
+                {project.roleNote && (
+                  <p className="mt-1.5 text-xs font-medium text-[#93C5FD]/90">
+                    {project.roleNote}
+                  </p>
+                )}
+
                 <p className="mt-2.5 text-sm leading-relaxed text-[#9CA3AF]">
                   {project.shortDescription}
                 </p>
+
+                <ul className="mt-4 space-y-1.5 border-t border-white/[0.06] pt-3.5">
+                  {project.highlights.slice(0, 3).map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs leading-relaxed text-[#D1D5DB]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#60A5FA]"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="mt-6">
-                <p className="border-t border-white/[0.07] pt-4 text-xs text-[#D1D5DB]">
-                  {project.techStack.map((tech, i) => (
-                    <span key={tech}>
-                      {i > 0 && (
-                        <span aria-hidden="true" className="mx-1.5 text-white/30">
-                          ·
-                        </span>
-                      )}
+                <div className="flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-4">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded border border-white/[0.08] bg-[#131922] px-2 py-0.5 text-[11px] font-medium text-[#D1D5DB]"
+                    >
                       {tech}
                     </span>
                   ))}
-                </p>
+                </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-white group-hover:text-[#93C5FD]">
                     <span>View details</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                   </span>
 
                   <div className="flex flex-wrap items-center gap-3">
@@ -118,11 +105,11 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        aria-label={`View project ${project.title}`}
+                        aria-label={`Open live demo for ${project.title}`}
                         className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#93C5FD] whitespace-nowrap transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>View Project</span>
+                        <span>Live Demo</span>
                       </a>
                     )}
 

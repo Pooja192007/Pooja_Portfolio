@@ -48,6 +48,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             >
               {project.title}
             </h3>
+            {project.roleNote && (
+              <p className="mt-1.5 text-xs font-medium text-[#9CA3AF]">{project.roleNote}</p>
+            )}
           </div>
 
           <button
@@ -72,7 +75,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
-              Key Features
+              Implemented Features
             </h4>
             <ul className="mt-2.5 space-y-2">
               {project.highlights.map((highlight) => (
@@ -80,7 +83,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   key={highlight}
                   className="flex items-start gap-2.5 text-sm leading-relaxed text-[#D1D5DB]"
                 >
-                  <span aria-hidden="true" className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#60A5FA]" />
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#60A5FA]"
+                  />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -91,42 +97,39 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
               Technology Stack
             </h4>
-            <p className="mt-2 text-sm font-medium text-[#F3F4F6]">
-              {project.techStack.join(' · ')}
-            </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              {project.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-white/[0.08] bg-[#131922] px-2.5 py-1 text-xs font-medium text-[#F3F4F6]"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 border-t border-white/[0.08] pt-5">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+            >
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#131922] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#1B2330]"
               >
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                <span>View Project</span>
+                <ExternalLink className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                <span>Live Demo</span>
               </a>
-            )}
-
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={
-                project.liveUrl
-                  ? 'inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#131922] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#1B2330]'
-                  : 'inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]'
-              }
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-              <span>{project.liveUrl ? 'GitHub' : 'View on GitHub'}</span>
-            </a>
-
-            {!project.liveUrl && (
-              <span className="text-xs text-[#9CA3AF]">
-                Live demo link can be added in project configuration once deployed.
-              </span>
             )}
           </div>
         </div>

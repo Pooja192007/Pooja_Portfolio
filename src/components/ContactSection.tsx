@@ -1,12 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Download, Eye, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { Check, Copy, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
-interface ContactSectionProps {
-  onOpenResumePreview: () => void;
-}
-
-export function ContactSection({ onOpenResumePreview }: ContactSectionProps) {
+export function ContactSection() {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
@@ -39,49 +35,18 @@ export function ContactSection({ onOpenResumePreview }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="bg-[#090C11] py-16 sm:py-24">
+    <section id="contact" className="bg-[#07090D] py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-14 rounded-2xl border border-white/[0.08] bg-gradient-to-r from-[#0E131B] to-[#0B0F17] p-6 sm:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div>
-              <p className="text-xs font-medium text-[#93C5FD]">Resume</p>
-              <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-white">
-                Download Curriculum Vitae
-              </h2>
-              <p className="mt-2 max-w-xl text-sm text-[#9CA3AF]">
-                Access a downloadable PDF copy of my academic details, technical skills, projects, and campus activities.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={onOpenResumePreview}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#0D1117] px-4 py-2.5 text-sm font-medium text-[#E5E7EB] whitespace-nowrap transition-colors duration-150 hover:border-white/[0.24] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-              >
-                <Eye className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-                <span>Preview Summary</span>
-              </button>
-
-              <a
-                href={PROFILE.resume.path}
-                download={PROFILE.resume.fileName}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#93C5FD]">
+              Get in Touch
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Contact
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#9CA3AF]">
-              Open to internship opportunities, collaborative web and AI/ML projects, and technical community initiatives.
+              Open to internships, collaborative AI/ML and full-stack software projects, and technical community initiatives.
             </p>
 
             <div className="mt-8 divide-y divide-white/[0.08] border-y border-white/[0.08]">
@@ -136,8 +101,16 @@ export function ContactSection({ onOpenResumePreview }: ContactSectionProps) {
                   <Github className="h-4 w-4 shrink-0 text-[#93C5FD]" aria-hidden="true" />
                   <span>GitHub</span>
                 </span>
-                <span className="text-xs text-[#9CA3AF]">View Repositories</span>
+                <span className="text-xs text-[#9CA3AF]">Pooja192007</span>
               </a>
+
+              <div className="flex items-center justify-between gap-4 py-4 text-sm text-[#D1D5DB]">
+                <span className="flex items-center gap-3">
+                  <MapPin className="h-4 w-4 shrink-0 text-[#93C5FD]" aria-hidden="true" />
+                  <span>Location</span>
+                </span>
+                <span className="text-xs text-[#9CA3AF]">{PROFILE.location}</span>
+              </div>
             </div>
           </div>
 

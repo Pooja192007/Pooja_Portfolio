@@ -6,19 +6,24 @@
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { AchievementsSection } from './components/AchievementsSection';
+import { CertificateModal } from './components/CertificateModal';
+import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { EducationSection } from './components/EducationSection';
+import { ExperienceSection } from './components/ExperienceSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
 import { ProjectModal } from './components/ProjectModal';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ResumeModal } from './components/ResumeModal';
+import { ResumeSection } from './components/ResumeSection';
 import { SkillsSection } from './components/SkillsSection';
-import type { ProjectItem } from './data/portfolio';
+import type { CertificateItem, ProjectItem } from './data/portfolio';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedCertificate, setSelectedCertificate] = useState<CertificateItem | null>(null);
   const [resumePreviewOpen, setResumePreviewOpen] = useState(false);
 
   return (
@@ -31,8 +36,11 @@ export default function App() {
         <EducationSection />
         <SkillsSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
-        <AchievementsSection />
-        <ContactSection onOpenResumePreview={() => setResumePreviewOpen(true)} />
+        <CertificationsSection onSelectCertificate={setSelectedCertificate} />
+        <AchievementsSection onSelectCertificate={setSelectedCertificate} />
+        <ExperienceSection />
+        <ResumeSection onOpenResumePreview={() => setResumePreviewOpen(true)} />
+        <ContactSection />
       </main>
 
       <Footer />
@@ -40,6 +48,11 @@ export default function App() {
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
+      />
+
+      <CertificateModal
+        certificate={selectedCertificate}
+        onClose={() => setSelectedCertificate(null)}
       />
 
       <ResumeModal

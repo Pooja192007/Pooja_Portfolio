@@ -1,6 +1,14 @@
 import { useEffect } from 'react';
 import { Download, FileText, X } from 'lucide-react';
-import { ACHIEVEMENTS, EDUCATION, PROFILE, PROJECTS, SKILL_CATEGORIES } from '../data/portfolio';
+import {
+  ADDITIONAL_RECOGNITIONS,
+  EDUCATION,
+  EXPERIENCE_AND_ACTIVITIES,
+  PROFILE,
+  PROJECTS,
+  SKILL_CATEGORIES,
+  TECHNICAL_CERTIFICATIONS,
+} from '../data/portfolio';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -98,7 +106,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
           <div className="border-t border-white/[0.08] pt-5">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
-              Projects
+              Featured Projects
             </h4>
             <ul className="mt-2 space-y-1.5 text-[#D1D5DB]">
               {PROJECTS.map((project) => (
@@ -112,12 +120,30 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
           <div className="border-t border-white/[0.08] pt-5">
             <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
+              Certifications
+            </h4>
+            <ul className="mt-2 space-y-1.5 text-[#D1D5DB]">
+              {TECHNICAL_CERTIFICATIONS.map((cert) => (
+                <li key={cert.id}>
+                  <span className="font-medium text-white">{cert.title}</span> — {cert.issuer}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="border-t border-white/[0.08] pt-5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9CA3AF]">
               Achievements &amp; Activities
             </h4>
             <ul className="mt-2 space-y-1.5 text-[#D1D5DB]">
-              {ACHIEVEMENTS.map((item) => (
+              {ADDITIONAL_RECOGNITIONS.map((item) => (
                 <li key={item.id}>
-                  <span className="font-medium text-white">{item.title}</span> — {item.organization}
+                  <span className="font-medium text-white">{item.title}</span> — {item.context}
+                </li>
+              ))}
+              {EXPERIENCE_AND_ACTIVITIES.map((item) => (
+                <li key={item.id}>
+                  <span className="font-medium text-white">{item.role}</span> — {item.organization}
                 </li>
               ))}
             </ul>
@@ -132,7 +158,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download PDF</span>
+              <span>Download Resume</span>
             </a>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowDownRight, Download, Eye, Mail } from 'lucide-react';
+import { ArrowDownRight, Download, Eye, Github, Linkedin, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
 import { PROFILE } from '../data/portfolio';
 
@@ -11,7 +11,7 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
     <section id="home" className="relative overflow-hidden border-b border-white/[0.08]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(ellipse_75%_60%_at_50%_-15%,rgba(59,130,246,0.14),transparent)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_75%_60%_at_50%_-15%,rgba(59,130,246,0.16),transparent)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24 lg:py-28">
@@ -23,19 +23,15 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
             className="flex flex-col justify-between lg:col-span-7"
           >
             <div>
-              <p className="text-sm font-medium text-[#93C5FD]">
-                {PROFILE.university}
-                <span aria-hidden="true" className="mx-2 text-white/30">
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-3.5 py-1 text-xs font-medium text-[#93C5FD]">
+                <span>{PROFILE.shortRole}</span>
+                <span aria-hidden="true" className="text-white/30">
                   ·
                 </span>
-                {PROFILE.currentYear}
-                <span aria-hidden="true" className="mx-2 text-white/30">
-                  ·
-                </span>
-                B.Tech CSE (AI &amp; ML)
-              </p>
+                <span>{PROFILE.university}</span>
+              </div>
 
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
+              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                 {PROFILE.name}
               </h1>
 
@@ -48,31 +44,63 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
               </p>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
-              <a
-                href="#projects"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
-              >
-                <span>View Projects</span>
-                <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+            <div className="mt-9 space-y-5">
+              <div className="flex flex-wrap items-center gap-3.5">
+                <a
+                  href="#projects"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#3B82F6] px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+                >
+                  <span>View Projects</span>
+                  <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                </a>
 
-              <a
-                href={PROFILE.resume.path}
-                download={PROFILE.resume.fileName}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#0E131B] px-5 py-2.5 text-sm font-medium text-[#F3F4F6] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#151B26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-              >
-                <Download className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
+                <a
+                  href={PROFILE.resume.path}
+                  download={PROFILE.resume.fileName}
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/[0.14] bg-[#0E131B] px-5 py-2.5 text-sm font-medium text-[#F3F4F6] whitespace-nowrap shrink-0 transition-colors duration-150 hover:border-white/[0.25] hover:bg-[#151B26] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                >
+                  <Download className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
 
-              <a
-                href="#contact"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-medium text-[#D1D5DB] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
-              >
-                <Mail className="h-4 w-4 text-[#9CA3AF]" aria-hidden="true" />
-                <span>Contact</span>
-              </a>
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-medium text-[#D1D5DB] whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                >
+                  <Mail className="h-4 w-4 text-[#9CA3AF]" aria-hidden="true" />
+                  <span>Contact</span>
+                </a>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-5 border-t border-white/[0.08] pt-5 text-sm text-[#9CA3AF]">
+                <a
+                  href={PROFILE.contact.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                >
+                  <Github className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                  <span>GitHub</span>
+                </a>
+
+                <a
+                  href={PROFILE.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                >
+                  <Linkedin className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href={`mailto:${PROFILE.contact.email}`}
+                  className="inline-flex items-center gap-2 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+                >
+                  <Mail className="h-4 w-4 text-[#93C5FD]" aria-hidden="true" />
+                  <span className="truncate">{PROFILE.contact.email}</span>
+                </a>
+              </div>
             </div>
           </motion.div>
 
@@ -89,7 +117,7 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
                   Academic Profile
                 </h2>
                 <span className="font-mono text-xs tabular-nums text-[#93C5FD]">
-                  2nd Year
+                  {PROFILE.currentYear}
                 </span>
               </div>
 
@@ -100,14 +128,19 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
                 </div>
 
                 <div className="py-3.5">
-                  <dt className="text-xs font-medium text-[#9CA3AF]">University</dt>
-                  <dd className="mt-1 text-sm font-medium text-[#F3F4F6]">{PROFILE.university}</dd>
+                  <dt className="text-xs font-medium text-[#9CA3AF]">University &amp; Performance</dt>
+                  <dd className="mt-1 text-sm font-medium text-[#F3F4F6]">
+                    {PROFILE.university}, {PROFILE.location}
+                  </dd>
+                  <dd className="mt-0.5 font-mono text-xs text-[#93C5FD]">
+                    {PROFILE.academicHighlight}
+                  </dd>
                 </div>
 
                 <div className="py-3.5">
                   <dt className="text-xs font-medium text-[#9CA3AF]">Core Focus</dt>
                   <dd className="mt-1 text-sm text-[#D1D5DB]">
-                    Artificial Intelligence · Machine Learning · Web Development
+                    AI &amp; Machine Learning · Full-Stack Web Development · Problem Solving
                   </dd>
                 </div>
 
@@ -131,12 +164,10 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
               </button>
 
               <a
-                href={PROFILE.contact.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#certifications"
                 className="text-sm font-medium text-[#9CA3AF] whitespace-nowrap transition-colors duration-150 hover:text-white"
               >
-                GitHub
+                View Certificates
               </a>
             </div>
           </motion.aside>

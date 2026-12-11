@@ -7,7 +7,10 @@ const NAV_LINKS = [
   { label: 'Education', href: '#education', id: 'education' },
   { label: 'Skills', href: '#skills', id: 'skills' },
   { label: 'Projects', href: '#projects', id: 'projects' },
+  { label: 'Certifications', href: '#certifications', id: 'certifications' },
   { label: 'Achievements', href: '#achievements', id: 'achievements' },
+  { label: 'Experience', href: '#experience', id: 'experience' },
+  { label: 'Resume', href: '#resume', id: 'resume' },
 ];
 
 export function Navbar() {
@@ -15,7 +18,18 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sectionIds = ['home', 'about', 'education', 'skills', 'projects', 'achievements', 'contact'];
+    const sectionIds = [
+      'home',
+      'about',
+      'education',
+      'skills',
+      'projects',
+      'certifications',
+      'achievements',
+      'experience',
+      'resume',
+      'contact',
+    ];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -47,7 +61,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#07090D]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <a
           href="#home"
           onClick={handleLinkClick}
@@ -56,7 +70,7 @@ export function Navbar() {
           {PROFILE.name}
         </a>
 
-        <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-5">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -82,7 +96,7 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center justify-center rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
+            className="hidden lg:inline-flex items-center justify-center rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#60A5FA]"
           >
             Contact
           </a>
@@ -92,7 +106,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.1] bg-[#0D1117] text-[#E5E7EB] transition-colors duration-150 hover:bg-[#161B22] md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.1] bg-[#0D1117] text-[#E5E7EB] transition-colors duration-150 hover:bg-[#161B22] lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3B82F6]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -100,7 +114,7 @@ export function Navbar() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-white/[0.08] bg-[#07090D] px-5 py-4 md:hidden">
+        <div className="border-t border-white/[0.08] bg-[#07090D] px-5 py-4 lg:hidden">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;

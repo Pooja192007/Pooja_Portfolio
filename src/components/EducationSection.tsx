@@ -6,7 +6,10 @@ export function EducationSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#93C5FD]">
+              Academics
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Education
             </h2>
             <p className="mt-2 text-sm text-[#9CA3AF]">
@@ -33,7 +36,7 @@ export function EducationSection() {
                     <p className="mt-1 text-sm font-medium text-[#D1D5DB]">
                       {item.institution}
                     </p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#9CA3AF]">
+                    <p className="mt-2 text-sm leading-relaxed text-[#9CA3AF]">
                       {item.summary}
                     </p>
                   </div>

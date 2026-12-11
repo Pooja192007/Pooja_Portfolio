@@ -6,11 +6,14 @@ export function AboutSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#93C5FD]">
+              Introduction
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               About Me
             </h2>
             <p className="mt-2 text-sm text-[#9CA3AF]">
-              Academic background and technical direction
+              Academic background, technical direction, and campus involvement
             </p>
           </div>
 
@@ -28,27 +31,27 @@ export function AboutSection() {
                   B.Tech CSE (AI &amp; ML)
                 </p>
                 <p className="mt-0.5 text-sm text-[#9CA3AF]">
-                  REVA University · 2nd Year
+                  {PROFILE.university} · {PROFILE.currentYear}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs font-medium text-[#9CA3AF]">Technical Interests</p>
+                <p className="text-xs font-medium text-[#9CA3AF]">Technical Focus</p>
                 <p className="mt-1.5 text-sm font-medium text-white">
-                  Web Development &amp; AI/ML
+                  AI &amp; ML · Full-Stack Dev
                 </p>
                 <p className="mt-0.5 text-sm text-[#9CA3AF]">
-                  Frontend UI · Databases · Problem Solving
+                  React · TypeScript · Python · Supabase
                 </p>
               </div>
 
               <div>
-                <p className="text-xs font-medium text-[#9CA3AF]">Community &amp; Sport</p>
+                <p className="text-xs font-medium text-[#9CA3AF]">Campus Roles</p>
                 <p className="mt-1.5 text-sm font-medium text-white">
-                  Leadership &amp; Athletics
+                  Leadership &amp; Community
                 </p>
                 <p className="mt-0.5 text-sm text-[#9CA3AF]">
-                  AiFi Coordinator · Orion Sports Co-Lead
+                  Orion Sports Co-Lead · AiFi Coordinator
                 </p>
               </div>
             </div>
