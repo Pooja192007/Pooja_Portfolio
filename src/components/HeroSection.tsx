@@ -1,5 +1,6 @@
 import { ArrowDownRight, Download, Eye, Github, Linkedin, Mail } from 'lucide-react';
 import { motion } from 'motion/react';
+import profilePhoto from '../assets/images/pooja-korapati-profile.jpg';
 import { PROFILE } from '../data/portfolio';
 
 interface HeroSectionProps {
@@ -31,9 +32,19 @@ export function HeroSection({ onOpenResumePreview }: HeroSectionProps) {
                 <span>{PROFILE.university}</span>
               </div>
 
-              <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
-                {PROFILE.name}
-              </h1>
+              <div className="mt-5 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-full border border-[#3B82F6]/45 bg-[#0D1117] p-1 shadow-[0_10px_28px_rgba(0,0,0,0.45),0_0_24px_rgba(59,130,246,0.18)] sm:h-28 sm:w-28">
+                  <img
+                    src={profilePhoto}
+                    alt={PROFILE.name}
+                    className="h-full w-full rounded-full object-cover object-top"
+                  />
+                </div>
+
+                <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+                  {PROFILE.name}
+                </h1>
+              </div>
 
               <p className="mt-4 max-w-2xl text-xl font-medium leading-snug text-[#E5E7EB] sm:text-2xl">
                 {PROFILE.headline}

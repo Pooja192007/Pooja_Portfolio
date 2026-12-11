@@ -330,13 +330,13 @@ export const ACHIEVEMENT_CERTIFICATES: CertificateItem[] = [
   },
   {
     id: 'district-sports-2023-24',
-    title: 'Ballari District-Level PU Colleges Sports Meet — Throwball',
+    title: 'Throw Ball – District Level, 1st Place',
     issuer: 'Department of School Education (Pre-University), Government of Karnataka, Ballari',
     date: 'Academic Year 2023–24',
     kind: 'Achievement',
     imageUrl: '/certificates/achievements/district-sports-2023-24.jpg',
     details:
-      'Certificate of Merit (ಪ್ರಶಸ್ತಿ ಪತ್ರ) from the Ballari District-Level Pre-University Colleges Sports Meet 2023–24 held on September 25–26, 2023.',
+      'Secured 1st Place in Throw Ball during PU studies at the Ballari District-Level Pre-University Colleges Sports Meet 2023–24 (September 25–26, 2023).',
   },
 ];
 
@@ -349,14 +349,14 @@ export const ADDITIONAL_RECOGNITIONS: RecognitionItem[] = [
   },
   {
     id: 'rec-volleyball',
-    title: 'Volleyball – Taluk Level, 7th Place',
-    context: 'Inter-School / Taluk Level Competition',
+    title: 'Volleyball – Taluk Level, 2nd Place',
+    context: 'Achieved during schooling',
     category: 'Sports',
   },
   {
     id: 'rec-throwball',
-    title: 'Throw Ball – District Level, 11th Place',
-    context: 'District-Level Competition',
+    title: 'Throw Ball – District Level, 1st Place',
+    context: 'PU Studies · District-Level PU Colleges Sports Meet (2023–24)',
     category: 'Sports',
   },
   {
